@@ -1,0 +1,1362 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>FlexHaus Comeback — Welcome Back</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:wght@700&display=swap" rel="stylesheet">
+<style>
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+:root {
+  --espresso: #2D2A2B;
+  --terracotta: #C17A5A;
+  --cream: #F5EDE4;
+  --taupe: #8C8A8B;
+  --off-white: #FAF7F4;
+  --sage: #4A7C59;
+  --font-heading: 'Playfair Display', Georgia, serif;
+  --font-body: 'Inter', -apple-system, sans-serif;
+}
+html {
+  scroll-behavior: smooth;
+}
+body {
+  font-family: var(--font-body);
+  color: var(--espresso);
+  background: var(--off-white);
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+}
+img {
+  max-width: 100%;
+  display: block;
+}
+a {
+  text-decoration: none;
+  color: inherit;
+}
+button {
+  cursor: pointer;
+  border: none;
+  background: none;
+  font-family: var(--font-body);
+}
+.container {
+  width: 100%;
+  max-width: 1120px;
+  margin: 0 auto;
+  padding: 0 20px;
+}
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0,0,0,0);
+  border: 0;
+}
+
+/* Sticky Nav */
+.site-nav {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  background: var(--off-white);
+  border-bottom: 1px solid rgba(45,42,43,0.08);
+}
+.nav-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 60px;
+}
+.nav-logo {
+  font-family: var(--font-heading);
+  font-size: 20px;
+  color: var(--espresso);
+  letter-spacing: -0.02em;
+}
+.nav-tagline {
+  display: none;
+  font-size: 13px;
+  color: var(--taupe);
+  font-weight: 400;
+}
+.nav-hamburger {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  padding: 8px;
+}
+.nav-hamburger span {
+  display: block;
+  width: 22px;
+  height: 2px;
+  background: var(--espresso);
+  border-radius: 2px;
+  transition: transform 0.3s, opacity 0.3s;
+}
+@media (min-width: 640px) {
+  .nav-tagline {
+    display: block;
+  }
+  .nav-hamburger {
+    display: flex;
+  }
+}
+
+/* Hero */
+.hero {
+  position: relative;
+  min-height: 85vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  overflow: hidden;
+  padding: 80px 20px 60px;
+}
+.hero-bg {
+  position: absolute;
+  inset: 0;
+  background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600"><rect fill="%232d2a2b" width="800" height="600"/><circle fill="%23c17a5a" opacity="0.15" cx="400" cy="300" r="250"/><circle fill="%23f5ede4" opacity="0.05" cx="200" cy="150" r="120"/><circle fill="%23f5ede4" opacity="0.05" cx="600" cy="450" r="100"/></svg>') center/cover;
+  animation: slowZoom 20s ease-in-out infinite alternate;
+}
+@keyframes slowZoom {
+  from { transform: scale(1); }
+  to { transform: scale(1.08); }
+}
+.hero-overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, rgba(45,42,43,0.3) 0%, rgba(45,42,43,0.7) 100%);
+}
+.hero-content {
+  position: relative;
+  z-index: 2;
+  max-width: 600px;
+}
+.hero h1 {
+  font-family: var(--font-heading);
+  font-size: 32px;
+  color: #fff;
+  margin-bottom: 16px;
+  line-height: 1.2;
+}
+.hero p {
+  font-size: 16px;
+  color: rgba(255,255,255,0.85);
+  margin-bottom: 32px;
+  max-width: 480px;
+  margin-left: auto;
+  margin-right: auto;
+}
+.btn-primary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  background: var(--terracotta);
+  color: #fff;
+  font-weight: 600;
+  font-size: 16px;
+  min-height: 48px;
+  padding: 0 32px;
+  border-radius: 16px;
+  transition: background 0.2s;
+  border: none;
+}
+.btn-primary:hover {
+  background: #b06a4a;
+}
+.btn-primary:focus-visible {
+  outline: 2px solid var(--terracotta);
+  outline-offset: 2px;
+}
+@media (min-width: 768px) {
+  .hero { min-height: 80vh; padding: 100px 40px 80px; }
+  .hero h1 { font-size: 48px; }
+  .hero p { font-size: 18px; }
+}
+
+/* Section base */
+.section {
+  padding: 60px 0;
+}
+.section-title {
+  font-family: var(--font-heading);
+  font-size: 28px;
+  color: var(--espresso);
+  margin-bottom: 12px;
+  line-height: 1.25;
+}
+.section-sub {
+  font-size: 16px;
+  color: var(--taupe);
+  margin-bottom: 40px;
+  max-width: 520px;
+}
+@media (min-width: 768px) {
+  .section { padding: 80px 0; }
+  .section-title { font-size: 36px; }
+}
+
+/* Offer section */
+.offer-section {
+  background: var(--cream);
+  text-align: center;
+}
+.offer-card {
+  background: #fff;
+  border-radius: 16px;
+  padding: 40px 24px;
+  max-width: 520px;
+  margin: 0 auto;
+  box-shadow: 0 2px 12px rgba(45,42,43,0.06);
+}
+.offer-card.hidden-offer {
+  display: none;
+}
+.offer-card.active {
+  display: block;
+}
+.offer-card h2 {
+  font-family: var(--font-heading);
+  font-size: 26px;
+  margin-bottom: 12px;
+}
+.offer-card .offer-tagline {
+  display: inline-block;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--sage);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  margin-bottom: 8px;
+}
+.offer-card p {
+  font-size: 15px;
+  color: var(--taupe);
+  margin: 16px 0 28px;
+  line-height: 1.7;
+}
+.offer-card .btn-primary {
+  width: 100%;
+}
+.offer-countdown {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  margin-top: 20px;
+  font-size: 14px;
+  color: var(--taupe);
+}
+.offer-countdown strong {
+  color: var(--espresso);
+  font-weight: 600;
+}
+.offer-toggle {
+  display: inline-block;
+  margin-top: 24px;
+  font-size: 14px;
+  color: var(--taupe);
+  text-decoration: underline;
+  cursor: pointer;
+}
+.offer-toggle:hover {
+  color: var(--espresso);
+}
+.offer-others {
+  display: none;
+  margin-top: 24px;
+  gap: 16px;
+  flex-direction: column;
+}
+.offer-others.open {
+  display: flex;
+}
+.offer-others .mini-card {
+  background: #fff;
+  border-radius: 12px;
+  padding: 20px;
+  text-align: left;
+  cursor: pointer;
+  border: 1px solid rgba(45,42,43,0.06);
+  transition: border-color 0.2s;
+}
+.offer-others .mini-card:hover {
+  border-color: var(--terracotta);
+}
+.offer-others .mini-card h3 {
+  font-family: var(--font-heading);
+  font-size: 18px;
+  margin-bottom: 4px;
+}
+.offer-others .mini-card p {
+  font-size: 13px;
+  color: var(--taupe);
+  margin: 0;
+}
+.offer-others .mini-card .mini-cta {
+  display: inline-block;
+  margin-top: 8px;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--terracotta);
+}
+@media (min-width: 640px) {
+  .offer-others.open {
+    flex-direction: row;
+  }
+  .offer-others .mini-card {
+    flex: 1;
+  }
+}
+
+/* What's New */
+.whats-new {
+  background: var(--off-white);
+}
+.cards-grid {
+  display: grid;
+  gap: 20px;
+}
+.new-card {
+  background: #fff;
+  border-radius: 16px;
+  overflow: hidden;
+  box-shadow: 0 2px 12px rgba(45,42,43,0.06);
+}
+.new-card-img {
+  height: 180px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--font-heading);
+  font-size: 40px;
+  color: #fff;
+}
+.new-card-img.c1 { background: var(--terracotta); }
+.new-card-img.c2 { background: var(--sage); }
+.new-card-img.c3 { background: var(--espresso); }
+.new-card-body {
+  padding: 20px;
+}
+.new-card-body h3 {
+  font-family: var(--font-heading);
+  font-size: 20px;
+  margin-bottom: 6px;
+}
+.new-card-body p {
+  font-size: 14px;
+  color: var(--taupe);
+  line-height: 1.6;
+}
+@media (min-width: 640px) {
+  .cards-grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+.studio-shot {
+  margin-top: 40px;
+  border-radius: 16px;
+  overflow: hidden;
+  background: var(--cream);
+  height: 240px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--font-heading);
+  font-size: 20px;
+  color: var(--taupe);
+  background: linear-gradient(135deg, var(--cream) 0%, var(--terracotta) 100%);
+  opacity: 0.6;
+}
+@media (min-width: 768px) {
+  .studio-shot { height: 320px; }
+}
+
+/* Booking */
+.booking-section {
+  background: var(--espresso);
+  color: #fff;
+}
+.booking-section .section-title {
+  color: #fff;
+}
+.booking-section .section-sub {
+  color: rgba(255,255,255,0.7);
+}
+.booking-flow {
+  max-width: 600px;
+  margin: 0 auto;
+}
+.step-indicators {
+  display: flex;
+  gap: 8px;
+  margin-bottom: 32px;
+  justify-content: center;
+}
+.step-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: rgba(255,255,255,0.2);
+  transition: background 0.3s;
+}
+.step-dot.active {
+  background: var(--terracotta);
+}
+.booking-step {
+  display: none;
+}
+.booking-step.active {
+  display: block;
+}
+.booking-step h3 {
+  font-family: var(--font-heading);
+  font-size: 22px;
+  margin-bottom: 20px;
+  text-align: center;
+}
+.class-types {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+.class-btn {
+  padding: 20px 12px;
+  border-radius: 12px;
+  background: rgba(255,255,255,0.08);
+  color: #fff;
+  font-weight: 500;
+  font-size: 16px;
+  text-align: center;
+  transition: background 0.2s;
+  border: 1px solid rgba(255,255,255,0.12);
+}
+.class-btn:hover,
+.class-btn.selected {
+  background: var(--terracotta);
+  border-color: var(--terracotta);
+}
+.class-btn .class-icon {
+  display: block;
+  font-size: 28px;
+  margin-bottom: 6px;
+}
+.time-strip {
+  display: flex;
+  gap: 8px;
+  overflow-x: auto;
+  padding-bottom: 8px;
+  -webkit-overflow-scrolling: touch;
+}
+.time-strip::-webkit-scrollbar {
+  height: 4px;
+}
+.time-strip::-webkit-scrollbar-thumb {
+  background: var(--terracotta);
+  border-radius: 4px;
+}
+.day-btn {
+  flex-shrink: 0;
+  padding: 12px 16px;
+  border-radius: 10px;
+  background: rgba(255,255,255,0.08);
+  color: rgba(255,255,255,0.7);
+  font-size: 13px;
+  text-align: center;
+  min-width: 72px;
+  border: 1px solid rgba(255,255,255,0.12);
+  transition: background 0.2s, color 0.2s;
+}
+.day-btn strong {
+  display: block;
+  font-size: 15px;
+  color: #fff;
+  margin-top: 2px;
+}
+.day-btn.selected {
+  background: var(--terracotta);
+  border-color: var(--terracotta);
+  color: #fff;
+}
+.time-slots {
+  margin-top: 20px;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+.time-btn {
+  padding: 14px;
+  border-radius: 10px;
+  background: rgba(255,255,255,0.08);
+  color: #fff;
+  font-weight: 500;
+  text-align: center;
+  border: 1px solid rgba(255,255,255,0.12);
+  transition: background 0.2s;
+}
+.time-btn:hover,
+.time-btn.selected {
+  background: var(--terracotta);
+  border-color: var(--terracotta);
+}
+.btn-secondary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  background: transparent;
+  color: var(--terracotta);
+  font-weight: 600;
+  font-size: 15px;
+  min-height: 48px;
+  padding: 0 24px;
+  border-radius: 16px;
+  border: 1px solid var(--terracotta);
+  transition: background 0.2s;
+  margin-top: 16px;
+}
+.btn-secondary:hover {
+  background: rgba(193,122,90,0.1);
+}
+.confirmation-ui {
+  display: none;
+  text-align: center;
+}
+.confirmation-ui.show {
+  display: block;
+}
+.confirmation-ui .check {
+  width: 64px;
+  height: 64px;
+  border-radius: 50%;
+  background: var(--sage);
+  color: #fff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 32px;
+  margin: 0 auto 20px;
+}
+.confirmation-ui h3 {
+  font-family: var(--font-heading);
+  font-size: 24px;
+  margin-bottom: 8px;
+}
+.confirmation-ui p {
+  color: rgba(255,255,255,0.8);
+  margin-bottom: 8px;
+}
+.confirmation-ui .btn-secondary {
+  margin-top: 20px;
+}
+.privacy-notice {
+  margin-top: 24px;
+  font-size: 12px;
+  color: rgba(255,255,255,0.5);
+  text-align: center;
+  max-width: 480px;
+  margin-left: auto;
+  margin-right: auto;
+}
+.privacy-notice a {
+  text-decoration: underline;
+  color: rgba(255,255,255,0.6);
+}
+.booking-actions {
+  display: flex;
+  gap: 12px;
+  justify-content: center;
+  flex-wrap: wrap;
+  margin-top: 20px;
+}
+
+/* Social Proof */
+.social-proof {
+  background: var(--off-white);
+  text-align: center;
+}
+.testimonials {
+  display: grid;
+  gap: 20px;
+  text-align: left;
+}
+.testimonial {
+  background: #fff;
+  border-radius: 16px;
+  padding: 24px;
+  box-shadow: 0 2px 12px rgba(45,42,43,0.06);
+}
+.testimonial-stars {
+  color: var(--terracotta);
+  font-size: 14px;
+  margin-bottom: 12px;
+  letter-spacing: 2px;
+}
+.testimonial blockquote {
+  font-size: 15px;
+  line-height: 1.7;
+  color: var(--espresso);
+  margin-bottom: 12px;
+}
+.testimonial cite {
+  font-style: normal;
+  font-size: 13px;
+  color: var(--taupe);
+  display: block;
+}
+.testimonial cite strong {
+  color: var(--espresso);
+  font-weight: 600;
+}
+.live-counter {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  margin-top: 32px;
+  padding: 12px 24px;
+  background: var(--cream);
+  border-radius: 100px;
+  font-size: 14px;
+  color: var(--espresso);
+}
+.live-counter .pulse {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--sage);
+  animation: pulse 1.5s ease-in-out infinite;
+}
+@keyframes pulse {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.4; }
+}
+@media (min-width: 640px) {
+  .testimonials {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+/* FAQ */
+.faq-section {
+  background: var(--cream);
+}
+.faq-list {
+  max-width: 640px;
+  margin: 0 auto;
+}
+.faq-item {
+  border-bottom: 1px solid rgba(45,42,43,0.1);
+}
+.faq-question {
+  width: 100%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 20px 0;
+  font-size: 16px;
+  font-weight: 500;
+  text-align: left;
+  color: var(--espresso);
+  background: none;
+  border: none;
+  cursor: pointer;
+}
+.faq-question:hover {
+  color: var(--terracotta);
+}
+.faq-question .faq-icon {
+  flex-shrink: 0;
+  font-size: 20px;
+  transition: transform 0.3s;
+  color: var(--terracotta);
+}
+.faq-question[aria-expanded="true"] .faq-icon {
+  transform: rotate(45deg);
+}
+.faq-answer {
+  overflow: hidden;
+  max-height: 0;
+  transition: max-height 0.3s ease, padding 0.3s ease;
+  padding: 0;
+}
+.faq-answer.open {
+  max-height: 200px;
+  padding: 0 0 20px;
+}
+.faq-answer p {
+  font-size: 15px;
+  color: var(--taupe);
+  line-height: 1.7;
+}
+
+/* Fade-in scroll */
+.fade-in {
+  opacity: 0;
+  transform: translateY(24px);
+  transition: opacity 0.6s ease, transform 0.6s ease;
+}
+.fade-in.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Sticky Footer */
+.sticky-footer {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  z-index: 99;
+  background: #fff;
+  border-top: 1px solid rgba(45,42,43,0.08);
+  padding: 12px 20px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  box-shadow: 0 -4px 12px rgba(45,42,43,0.06);
+  transform: translateY(0);
+  transition: transform 0.3s;
+}
+.sticky-footer.hidden {
+  transform: translateY(100%);
+}
+.sticky-footer-info {
+  flex: 1;
+  min-width: 0;
+}
+.sticky-footer-info .offer-name {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--espresso);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.sticky-footer-info .offer-expiry {
+  font-size: 12px;
+  color: var(--taupe);
+}
+.sticky-footer .btn-primary {
+  flex-shrink: 0;
+  font-size: 14px;
+  padding: 0 20px;
+  min-height: 44px;
+  border-radius: 12px;
+}
+@media (min-width: 768px) {
+  .sticky-footer {
+    display: none;
+  }
+}
+
+/* Footer */
+.page-footer {
+  background: var(--espresso);
+  color: rgba(255,255,255,0.7);
+  text-align: center;
+  padding: 40px 20px;
+  font-size: 13px;
+}
+.page-footer strong {
+  color: #fff;
+  font-family: var(--font-heading);
+  font-weight: 700;
+}
+.page-footer a {
+  color: var(--terracotta);
+  text-decoration: underline;
+}
+
+/* Body padding for sticky footer on mobile */
+@media (max-width: 767px) {
+  body {
+    padding-bottom: 80px;
+  }
+}
+</style>
+</head>
+<body>
+
+<!-- Nav -->
+<nav class="site-nav" role="navigation" aria-label="Site navigation">
+  <div class="container nav-inner">
+    <span class="nav-logo">FlexHaus</span>
+    <span class="nav-tagline">Same you. New chapter.</span>
+    <button class="nav-hamburger" aria-label="Open menu">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</nav>
+
+<!-- Hero -->
+<section class="hero" id="hero">
+  <div class="hero-bg" role="img" aria-label="Warm studio photo"></div>
+  <div class="hero-overlay"></div>
+  <div class="hero-content fade-in">
+    <h1>Welcome back. We saved your spot.</h1>
+    <p>Claim your comeback offer — your next class is on us. Pick up right where you left off. No questions asked.</p>
+    <a href="#offer" class="btn-primary">Claim My Offer <span aria-hidden="true">→</span></a>
+  </div>
+</section>
+
+<!-- Offer -->
+<section class="section offer-section" id="offer">
+  <div class="container">
+    <div id="offer-a" class="offer-card" data-offer="a">
+      <span class="offer-tagline">Your class is waiting</span>
+      <h2>Two free classes. Zero strings.</h2>
+      <p>You paused. Life gets in the way. That's not a failure — it's being human. Here are your next 2 classes, completely on us. Come back, move, and remember why you started.</p>
+      <a href="#booking" class="btn-primary">Book Your Free Class <span aria-hidden="true">→</span></a>
+      <div class="offer-countdown">⏳ Offer expires in <strong id="countdown-a">14 days</strong></div>
+    </div>
+
+    <div id="offer-b" class="offer-card" data-offer="b">
+      <span class="offer-tagline">Things have changed (for the better)</span>
+      <h2>€30 credit. And a fresh pair of eyes.</h2>
+      <p>Come see what's new — our studio, our coaches, our energy. We'll put €30 toward your first month. Let us reintroduce you to FlexHaus.</p>
+      <a href="#booking" class="btn-primary">Claim Your €30 Credit <span aria-hidden="true">→</span></a>
+      <div class="offer-countdown">⏳ Offer expires in <strong id="countdown-b">14 days</strong></div>
+    </div>
+
+    <div id="offer-c" class="offer-card" data-offer="c">
+      <span class="offer-tagline">Clean slate. Come see us.</span>
+      <h2>A fresh start starts with one class.</h2>
+      <p>No guilt. No catch. Just a door that's still open and a community that's glad you're back. One class, on us — and we think you'll remember why you loved it here.</p>
+      <a href="#booking" class="btn-primary">Start Fresh – Book Free Class <span aria-hidden="true">→</span></a>
+      <div class="offer-countdown">⏳ Offer expires in <strong id="countdown-c">14 days</strong></div>
+    </div>
+
+    <button class="offer-toggle" id="offerToggle" aria-expanded="false">I'm in a different spot</button>
+
+    <div class="offer-others" id="offerOthers">
+      <div class="mini-card" data-switch="a">
+        <h3>Your class is waiting</h3>
+        <p>Two free classes. Zero strings.</p>
+        <span class="mini-cta">Book Your Free Class →</span>
+      </div>
+      <div class="mini-card" data-switch="b">
+        <h3>Things have changed (for the better)</h3>
+        <p>€30 credit. And a fresh pair of eyes.</p>
+        <span class="mini-cta">Claim Your €30 Credit →</span>
+      </div>
+      <div class="mini-card" data-switch="c">
+        <h3>Clean slate. Come see us.</h3>
+        <p>A fresh start starts with one class.</p>
+        <span class="mini-cta">Start Fresh – Book Free Class →</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- What's New -->
+<section class="section whats-new" id="whats-new">
+  <div class="container">
+    <h2 class="section-title fade-in">What's New at FlexHaus</h2>
+    <p class="section-sub fade-in">We've been busy. A few things have changed while you were away.</p>
+    <div class="cards-grid">
+      <div class="new-card fade-in">
+        <div class="new-card-img c1">🧘</div>
+        <div class="new-card-body">
+          <h3>New Classes</h3>
+          <p>We've added Essentials, Flow, and HIIT formats — designed for every fitness level. More ways to move, more ways to feel good.</p>
+        </div>
+      </div>
+      <div class="new-card fade-in">
+        <div class="new-card-img c2">✨</div>
+        <div class="new-card-body">
+          <h3>Renovated Studio</h3>
+          <p>New floors, new light, new energy. Same warm welcome. We've completely refreshed the space to make every session feel special.</p>
+        </div>
+      </div>
+      <div class="new-card fade-in">
+        <div class="new-card-img c3">👋</div>
+        <div class="new-card-body">
+          <h3>New Coaches</h3>
+          <p>Meet our expanded coaching team — incredible energy, deep expertise, and a genuine passion for helping you find your rhythm.</p>
+        </div>
+      </div>
+    </div>
+    <div class="studio-shot fade-in" role="img" aria-label="Renovated FlexHaus studio">Fresh studio. Same soul.</div>
+  </div>
+</section>
+
+<!-- Booking -->
+<section class="section booking-section" id="booking">
+  <div class="container">
+    <h2 class="section-title fade-in">Book Your Comeback</h2>
+    <p class="section-sub fade-in">Two steps to getting back in the room. Let's go.</p>
+
+    <div class="booking-flow fade-in">
+      <div class="step-indicators">
+        <span class="step-dot active" id="dot1"></span>
+        <span class="step-dot" id="dot2"></span>
+      </div>
+
+      <!-- Step 1 -->
+      <div class="booking-step active" id="step1">
+        <h3>Pick your class type</h3>
+        <div class="class-types">
+          <button class="class-btn" data-class="essentials">
+            <span class="class-icon">🏋️</span>
+            Essentials
+          </button>
+          <button class="class-btn" data-class="sculpt">
+            <span class="class-icon">💪</span>
+            Sculpt
+          </button>
+          <button class="class-btn" data-class="flow">
+            <span class="class-icon">🌊</span>
+            Flow
+          </button>
+          <button class="class-btn" data-class="hiit">
+            <span class="class-icon">⚡</span>
+            HIIT
+          </button>
+        </div>
+      </div>
+
+      <!-- Step 2 -->
+      <div class="booking-step" id="step2">
+        <h3>Pick a time</h3>
+        <div class="time-strip" id="dayStrip"></div>
+        <div class="time-slots" id="timeSlots"></div>
+        <div class="booking-actions">
+          <button class="btn-secondary" id="backToStep1">← Back</button>
+          <button class="btn-primary" id="confirmBooking">Confirm Booking</button>
+        </div>
+      </div>
+
+      <!-- Confirmation -->
+      <div class="confirmation-ui" id="confirmation">
+        <div class="check">✓</div>
+        <h3>You're booked in!</h3>
+        <p><strong id="confirmClass">Essentials</strong> — <span id="confirmDay">Mon</span> at <span id="confirmTime">9:00 AM</span></p>
+        <p>Your coach: <strong id="confirmCoach">Alex</strong></p>
+        <p style="color:rgba(255,255,255,0.6);font-size:14px;">📅 <a href="#" style="color:var(--terracotta);text-decoration:underline;">Add to Calendar</a></p>
+        <p style="color:rgba(255,255,255,0.6);font-size:14px;">👋 Bring a friend — your offer extends to one guest.</p>
+        <button class="btn-secondary" id="resetBooking">Book Another</button>
+      </div>
+
+      <div class="privacy-notice">
+        By booking, you agree to our <a href="#">Privacy Policy</a> and <a href="#">Terms of Service</a>. Your data is handled in accordance with GDPR.
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Social Proof -->
+<section class="section social-proof" id="social-proof">
+  <div class="container">
+    <h2 class="section-title fade-in">You're in good company.</h2>
+    <div class="testimonials">
+      <div class="testimonial fade-in">
+        <div class="testimonial-stars">★★★★★</div>
+        <blockquote>"I hadn't been to the gym in 4 months. I was nervous walking in, but within five minutes I felt like I'd never left. The coach remembered my name. That matters."</blockquote>
+        <cite><strong>Sarah M.</strong> — back after 4 months</cite>
+      </div>
+      <div class="testimonial fade-in">
+        <div class="testimonial-stars">★★★★★</div>
+        <blockquote>"9 months away. I thought I'd have to start from zero. Instead, the coach modified everything and made me feel capable. Now I'm here 4 times a week."</blockquote>
+        <cite><strong>James K.</strong> — back after 9 months, now 4x/week</cite>
+      </div>
+      <div class="testimonial fade-in">
+        <div class="testimonial-stars">★★★★★</div>
+        <blockquote>"I was so nervous about my fitness level. The coach modified every single exercise without making me feel like I was being 'handled.' I left feeling stronger than I had in years."</blockquote>
+        <cite><strong>Priya R.</strong> — nervous returner, coach modified everything</cite>
+      </div>
+    </div>
+    <div class="live-counter fade-in">
+      <span class="pulse"></span>
+      <span><strong id="memberCount">12</strong> other members came back this week</span>
+    </div>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section class="section faq-section" id="faq">
+  <div class="container">
+    <h2 class="section-title fade-in" style="text-align:center;">Questions? We've got answers.</h2>
+    <div class="faq-list">
+      <div class="faq-item fade-in">
+        <button class="faq-question" aria-expanded="false" aria-controls="faq1">
+          Do I need to explain why I left?
+          <span class="faq-icon" aria-hidden="true">+</span>
+        </button>
+        <div class="faq-answer" id="faq1" role="region">
+          <p>Nope. Just show up. There are no questions, no judgment — just a welcome. Whatever life threw your way, this is the part where you take it back.</p>
+        </div>
+      </div>
+      <div class="faq-item fade-in">
+        <button class="faq-question" aria-expanded="false" aria-controls="faq2">
+          Will the class be too hard after a break?
+          <span class="faq-icon" aria-hidden="true">+</span>
+        </button>
+        <div class="faq-answer" id="faq2" role="region">
+          <p>All levels welcome. Modifications always offered — every single exercise can be adapted to where you are today. Listen to your body, move at your pace, and give yourself credit for showing up.</p>
+        </div>
+      </div>
+      <div class="faq-item fade-in">
+        <button class="faq-question" aria-expanded="false" aria-controls="faq3">
+          Can I bring a friend?
+          <span class="faq-icon" aria-hidden="true">+</span>
+        </button>
+        <div class="faq-answer" id="faq3" role="region">
+          <p>Yes — we'll extend your offer to one guest. Bring someone who makes it easier to show up. The door's open for them too.</p>
+        </div>
+      </div>
+      <div class="faq-item fade-in">
+        <button class="faq-question" aria-expanded="false" aria-controls="faq4">
+          What if I forgot how everything works?
+          <span class="faq-icon" aria-hidden="true">+</span>
+        </button>
+        <div class="faq-answer" id="faq4" role="region">
+          <p>Come 5 minutes early for a coach meet + greet. We'll walk you through the class, show you the space, and make sure you feel settled before we begin. No experience needed — just you.</p>
+        </div>
+      </div>
+      <div class="faq-item fade-in">
+        <button class="faq-question" aria-expanded="false" aria-controls="faq5">
+          Do I need new gear?
+          <span class="faq-icon" aria-hidden="true">+</span>
+        </button>
+        <div class="faq-answer" id="faq5" role="region">
+          <p>Nah. Come as you are. Whatever's in your closet works. We have mats and equipment — just bring yourself and some water.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Sticky Footer -->
+<div class="sticky-footer" id="stickyFooter">
+  <div class="sticky-footer-info">
+    <div class="offer-name" id="stickyOfferName">Start Fresh – Book Free Class</div>
+    <div class="offer-expiry" id="stickyOfferExpiry">Expires in 14 days</div>
+  </div>
+  <a href="#booking" class="btn-primary" id="stickyCta">Claim My Free Class</a>
+</div>
+
+<!-- Page Footer -->
+<footer class="page-footer">
+  <p><strong>FlexHaus</strong> — Same you. New chapter.</p>
+  <p style="margin-top:8px;">&copy; 2026 FlexHaus. All rights reserved.</p>
+</footer>
+
+<script>
+(function() {
+  // Offer segment logic
+  const params = new URLSearchParams(window.location.search);
+  const offerParam = params.get('offer') || 'c';
+  const validOffers = ['a', 'b', 'c'];
+  const activeOffer = validOffers.includes(offerParam) ? offerParam : 'c';
+
+  const offerData = {
+    a: { name: 'Two Free Classes', cta: 'Claim My Free Class', short: 'Your class is waiting' },
+    b: { name: '€30 Credit', cta: 'Claim Your €30 Credit', short: '€30 credit & a fresh look' },
+    c: { name: 'Free Trial Class', cta: 'Claim My Free Class', short: 'Start Fresh' }
+  };
+
+  // Show active offer card, hide others
+  document.querySelectorAll('.offer-card').forEach(card => {
+    if (card.dataset.offer === activeOffer) {
+      card.classList.add('active');
+    }
+  });
+
+  // Update sticky footer
+  const stickyName = document.getElementById('stickyOfferName');
+  const stickyCta = document.getElementById('stickyCta');
+  const stickyExpiry = document.getElementById('stickyOfferExpiry');
+  if (stickyName) stickyName.textContent = offerData[activeOffer].short;
+  if (stickyCta) stickyCta.textContent = offerData[activeOffer].cta;
+
+  // Hide current offer from toggle list
+  document.querySelectorAll('.mini-card').forEach(card => {
+    if (card.dataset.switch === activeOffer) {
+      card.style.display = 'none';
+    }
+  });
+
+  // Countdown timer (14 days from page load)
+  function startCountdown(elementId) {
+    const el = document.getElementById(elementId);
+    if (!el) return;
+    const end = new Date();
+    end.setDate(end.getDate() + 14);
+
+    function tick() {
+      const now = new Date();
+      const diff = end - now;
+      if (diff <= 0) {
+        el.textContent = 'Expired';
+        return;
+      }
+      const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+      const hours = Math.floor((diff % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+      const mins = Math.floor((diff % (1000 * 60 * 60)) / (1000 * 60));
+      if (days > 0) {
+        el.textContent = days + 'd ' + hours + 'h ' + mins + 'm';
+      } else {
+        el.textContent = hours + 'h ' + mins + 'm';
+      }
+      if (!stickyExpiry.dataset.initialized) {
+        stickyExpiry.textContent = 'Expires in ' + (days > 0 ? days + ' days' : hours + 'h ' + mins + 'm');
+      }
+    }
+    tick();
+    setInterval(tick, 60000);
+    stickyExpiry.dataset.initialized = '1';
+  }
+  startCountdown('countdown-' + activeOffer);
+
+  // Offer toggle
+  const toggleBtn = document.getElementById('offerToggle');
+  const othersPanel = document.getElementById('offerOthers');
+  let toggleOpen = false;
+
+  toggleBtn.addEventListener('click', function() {
+    toggleOpen = !toggleOpen;
+    othersPanel.classList.toggle('open', toggleOpen);
+    this.setAttribute('aria-expanded', toggleOpen);
+    this.textContent = toggleOpen ? 'Hide other offers' : "I'm in a different spot";
+  });
+
+  // Switch offer via mini-card
+  document.querySelectorAll('.mini-card').forEach(card => {
+    card.addEventListener('click', function() {
+      const target = this.dataset.switch;
+      if (!target || target === activeOffer) return;
+
+      // Hide all offer cards
+      document.querySelectorAll('.offer-card').forEach(c => c.classList.remove('active'));
+      // Show target
+      const targetCard = document.getElementById('offer-' + target);
+      if (targetCard) targetCard.classList.add('active');
+
+      // Update sticky
+      stickyName.textContent = offerData[target].short;
+      stickyCta.textContent = offerData[target].cta;
+
+      // Restart countdown for new segment
+      startCountdown('countdown-' + target);
+
+      // Rehide in list
+      document.querySelectorAll('.mini-card').forEach(mc => mc.style.display = '');
+      this.style.display = 'none';
+
+      // Close toggle
+      toggleOpen = false;
+      othersPanel.classList.remove('open');
+      toggleBtn.setAttribute('aria-expanded', 'false');
+      toggleBtn.textContent = "I'm in a different spot";
+    });
+  });
+
+  // Booking flow
+  let selectedClass = null;
+  let selectedDay = null;
+  let selectedTime = null;
+
+  const classNames = {
+    essentials: 'Essentials',
+    sculpt: 'Sculpt',
+    flow: 'Flow',
+    hiit: 'HIIT'
+  };
+
+  const coaches = {
+    essentials: 'Alex',
+    sculpt: 'Jordan',
+    flow: 'Sam',
+    hiit: 'Riley'
+  };
+
+  const dayNames = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
+
+  // Build day strip
+  const dayStrip = document.getElementById('dayStrip');
+  const today = new Date();
+  for (let i = 0; i < 7; i++) {
+    const d = new Date(today);
+    d.setDate(today.getDate() + i);
+    const btn = document.createElement('button');
+    btn.className = 'day-btn';
+    btn.dataset.dayIndex = i;
+    btn.innerHTML = dayNames[d.getDay()] + ' <strong>' + d.getDate() + '</strong>';
+    btn.setAttribute('aria-label', 'Select ' + dayNames[d.getDay()] + ' ' + d.getDate());
+    btn.addEventListener('click', function() {
+      document.querySelectorAll('.day-btn').forEach(b => b.classList.remove('selected'));
+      this.classList.add('selected');
+      selectedDay = this.dataset.dayIndex;
+      renderTimeSlots(parseInt(this.dataset.dayIndex));
+    });
+    dayStrip.appendChild(btn);
+  }
+
+  // Time slots
+  function renderTimeSlots(dayIndex) {
+    const container = document.getElementById('timeSlots');
+    container.innerHTML = '';
+    const slots = ['6:30 AM', '7:30 AM', '9:00 AM', '12:00 PM', '5:30 PM', '6:30 PM', '7:30 PM'];
+    // Vary based on day
+    const useSlots = dayIndex % 2 === 0 ? slots : slots.slice(0, 5);
+    useSlots.forEach(t => {
+      const btn = document.createElement('button');
+      btn.className = 'time-btn';
+      btn.textContent = t;
+      btn.addEventListener('click', function() {
+        document.querySelectorAll('.time-btn').forEach(b => b.classList.remove('selected'));
+        this.classList.add('selected');
+        selectedTime = t;
+      });
+      container.appendChild(btn);
+    });
+  }
+
+  // Class type selection
+  document.querySelectorAll('.class-btn').forEach(btn => {
+    btn.addEventListener('click', function() {
+      document.querySelectorAll('.class-btn').forEach(b => b.classList.remove('selected'));
+      this.classList.add('selected');
+      selectedClass = this.dataset.class;
+      // Advance to step 2
+      document.getElementById('step1').classList.remove('active');
+      document.getElementById('step2').classList.add('active');
+      document.getElementById('dot1').classList.remove('active');
+      document.getElementById('dot2').classList.add('active');
+      // Select first day by default
+      const firstDay = document.querySelector('.day-btn');
+      if (firstDay) firstDay.click();
+    });
+  });
+
+  // Back to step 1
+  document.getElementById('backToStep1').addEventListener('click', function() {
+    document.getElementById('step2').classList.remove('active');
+    document.getElementById('step1').classList.add('active');
+    document.getElementById('dot2').classList.remove('active');
+    document.getElementById('dot1').classList.add('active');
+  });
+
+  // Confirm booking
+  document.getElementById('confirmBooking').addEventListener('click', function() {
+    if (!selectedClass || selectedDay === null || !selectedTime) {
+      alert('Please select a class type, day, and time.');
+      return;
+    }
+
+    const dayIndex = parseInt(selectedDay);
+    const d = new Date(today);
+    d.setDate(today.getDate() + dayIndex);
+    const dayLabel = dayNames[d.getDay()] + ' ' + d.getDate();
+
+    document.getElementById('confirmClass').textContent = classNames[selectedClass] || selectedClass;
+    document.getElementById('confirmDay').textContent = dayLabel;
+    document.getElementById('confirmTime').textContent = selectedTime;
+    document.getElementById('confirmCoach').textContent = coaches[selectedClass] || 'Alex';
+
+    document.getElementById('step2').classList.remove('active');
+    document.getElementById('confirmation').classList.add('show');
+    document.getElementById('dot2').classList.remove('active');
+  });
+
+  // Reset booking
+  document.getElementById('resetBooking').addEventListener('click', function() {
+    selectedClass = null;
+    selectedDay = null;
+    selectedTime = null;
+    document.querySelectorAll('.class-btn').forEach(b => b.classList.remove('selected'));
+    document.querySelectorAll('.day-btn').forEach(b => b.classList.remove('selected'));
+    document.querySelectorAll('.time-btn').forEach(b => b.classList.remove('selected'));
+    document.getElementById('confirmation').classList.remove('show');
+    document.getElementById('step1').classList.add('active');
+    document.getElementById('dot1').classList.add('active');
+  });
+
+  // FAQ accordion
+  document.querySelectorAll('.faq-question').forEach(btn => {
+    btn.addEventListener('click', function() {
+      const expanded = this.getAttribute('aria-expanded') === 'true';
+      const answerId = this.getAttribute('aria-controls');
+      const answer = document.getElementById(answerId);
+
+      // Close all others
+      document.querySelectorAll('.faq-question').forEach(q => {
+        if (q !== this) {
+          q.setAttribute('aria-expanded', 'false');
+          const otherId = q.getAttribute('aria-controls');
+          document.getElementById(otherId).classList.remove('open');
+        }
+      });
+
+      const now = !expanded;
+      this.setAttribute('aria-expanded', now);
+      if (answer) {
+        answer.classList.toggle('open', now);
+      }
+    });
+  });
+
+  // IntersectionObserver for fade-in
+  if ('IntersectionObserver' in window) {
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+          observer.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.1, rootMargin: '0px 0px -40px 0px' });
+
+    document.querySelectorAll('.fade-in').forEach(el => observer.observe(el));
+  } else {
+    document.querySelectorAll('.fade-in').forEach(el => el.classList.add('visible'));
+  }
+
+  // Live counter animation
+  const memberCountEl = document.getElementById('memberCount');
+  if (memberCountEl) {
+    const target = parseInt(memberCountEl.textContent);
+    let current = 0;
+    const interval = setInterval(() => {
+      current++;
+      memberCountEl.textContent = current;
+      if (current >= target) clearInterval(interval);
+    }, 80);
+  }
+
+  // Sticky footer hide/show on scroll (hide when at bottom)
+  const stickyFooter = document.getElementById('stickyFooter');
+  if (stickyFooter) {
+    let lastScrollY = window.scrollY;
+    window.addEventListener('scroll', function() {
+      const scrollY = window.scrollY;
+      const docHeight = document.documentElement.scrollHeight;
+      const winHeight = window.innerHeight;
+      const atBottom = (scrollY + winHeight >= docHeight - 40);
+
+      if (atBottom) {
+        stickyFooter.classList.add('hidden');
+      } else {
+        stickyFooter.classList.remove('hidden');
+      }
+      lastScrollY = scrollY;
+    });
+  }
+})();
+</script>
+</body>
+</html>
